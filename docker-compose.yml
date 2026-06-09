@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  pentest-lab:
+    build: .
+    container_name: appsec-pentest-lab
+    environment:
+      - FLASK_ENV=development
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.24.0
+    container_name: appsec-pentest-nginx
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - pentest-lab
+    restart: unless-stopped
